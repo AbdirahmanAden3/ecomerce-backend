@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import rateLimit from "express-rate-limit";
 import morgan from "morgan";
+import db from "./lib/db";
 
 
 const app = express();
@@ -20,6 +21,15 @@ const lintier = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
 });
+
+db.connect(eror => {
+  if (eror) {
+    console.error("Error connecting to the database:", eror);
+    return;
+  }
+    console.log("Connected to the database.");
+})
+
 
 app.use(lintier);
 
